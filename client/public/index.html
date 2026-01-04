@@ -1,16 +1,70 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Orange Web3 Network Dashboard</title>
-  <link rel="stylesheet" href="/style.css">
-</head>
-<body>
-  <!-- Paste your HTML content here -->
-  <h1>Orange Web3 Dashboard</h1>
-  <p>Replace this with your ChatGPT code</p>
-  
-  <script src="/script.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Orange Pulse 🍊</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Orange Pulse 🍊</h1>
+        <p class="subtitle">Live snapshot of Orange Web3 activity</p>
+      </header>
+
+      <!-- Strongest Signal -->
+      <section class="card">
+        <h2>Today’s Strongest Signal</h2>
+        <p id="signal-title">Loading...</p>
+        <img id="signal-chart" src="" alt="Chart" />
+      </section>
+
+      <!-- Network Snapshot -->
+      <section class="card grid">
+        <div>
+          <h3>Total Transactions</h3>
+          <p id="total-tx">—</p>
+        </div>
+        <div>
+          <h3>TPS</h3>
+          <p id="tps">—</p>
+        </div>
+        <div>
+          <h3>Active Addresses</h3>
+          <p id="addresses">—</p>
+        </div>
+      </section>
+
+      <!-- Builder Activity -->
+      <section class="card">
+        <h2>Builder Activity</h2>
+        <ul>
+          <li>Projects submitted: <strong id="projects">—</strong></li>
+          <li>Contributors: <strong id="contributors">—</strong></li>
+          <li>Builders: <strong id="builders">—</strong></li>
+        </ul>
+      </section>
+
+      <!-- Live Apps -->
+      <section class="card">
+        <h2>Live on Orange Play</h2>
+        <p>Active tournaments and playable games on mainnet</p>
+        <img src="https://play.orangeweb3.com/favicon.ico" alt="Orange Play" />
+        <a href="https://play.orangeweb3.com/tournament" target="_blank">
+          View live games →
+        </a>
+      </section>
+
+      <!-- Pulse Summary -->
+      <section class="card">
+        <h2>Today’s Pulse</h2>
+        <ul id="pulse-summary">
+          <li>Loading summary…</li>
+        </ul>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
 </html>
