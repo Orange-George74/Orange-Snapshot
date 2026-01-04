@@ -1,49 +1,48 @@
-// --- MOCKED DATA FETCHING (SAFE MVP) ---
-// Later you can replace these with real API calls if needed.
+// Format number with commas
+function formatNumber(num) {
+  if (num === null || num === undefined) return "N/A";
+  return Number(num).toLocaleString();
+}
 
+// Format TPS (keep decimals)
+function formatTps(num) {
+  if (num === null || num === undefined) return "N/A";
+  return Number(num).toFixed(2);
+}
+
+// Load snapshot data from JSON file
+async function loadSnapshot() {
+  try {
+    const response = await fetch("/snapshot.json");
+    const data = await response.json();
+
+    document.getElementById("totalTransactions").innerText = formatNumber(data.totalTransactions);
+    document.getElementById("tps").innerText = formatTps(data.tps24hAvg);
+    document.getElementById("activeAddresses").innerText = formatNumber(data.activeAddresses);
+
+  } catch (error) {
+    console.error("Error loading snapshot:", error);
+    document.getElementById("totalTransactions").innerText = "N/A";
+    document.getElementById("tps").innerText = "N/A";
+    document.getElementById("activeAddresses").innerText = "N/A";
+  }
+}
+
+// Strongest signal display
 function getStrongestSignal() {
   const signals = [
-    {
-      name: "Transactions",
-      chart: "https://build.avax.network/assets/transactions.png",
-    },
-    {
-      name: "Active Addresses",
-      chart: "https://build.avax.network/assets/addresses.png",
-    },
-    {
-      name: "TPS",
-      chart: "https://build.avax.network/assets/tps.png",
-    },
+    { name: "Transactions", chart: "https://build.avax.network/assets/transactions.png" },
+    { name: "Active Addresses", chart: "https://build.avax.network/assets/addresses.png" },
+    { name: "TPS", chart: "https://build.avax.network/assets/tps.png" },
   ];
-
   return signals[Math.floor(Math.random() * signals.length)];
 }
 
 function loadData() {
   // Strongest signal
   const signal = getStrongestSignal();
-  document.getElementById("signal-title").innerText =
-    `Today’s strongest signal: ${signal.name}`;
+  document.getElementById("signal-title").innerText = `Today's strongest signal: ${signal.name}`;
   document.getElementById("signal-chart").src = signal.chart;
-
-  // Network snapshot (static placeholders for now)
-  async function loadNetworkStats() {
-    try {
-      const res = await fetch("https://subnets.avax.network/api/subnet/orange");
-      const data = await res.json();
-
-      document.getElementById("total-tx").innerText =
-        data.totalTransactions?.toLocaleString() || "—";
-
-      document.getElementById("tps").innerText = data.tps?.toFixed(2) || "—";
-
-      document.getElementById("addresses").innerText =
-        data.totalAddresses?.toLocaleString() || "—";
-    } catch (e) {
-      console.log("Network stats unavailable");
-    }
-  }
 
   // Builder data
   document.getElementById("projects").innerText = "Growing";
@@ -60,25 +59,6 @@ function loadData() {
   `;
 }
 
+// Initialize on page load
+loadSnapshot();
 loadData();
-async function loadNetworkStats() {
-  try {
-    const res = await fetch(
-      "https://metrics-api.avax.network/v2/networks/orange/summary",
-    );
-    const data = await res.json();
-
-    document.getElementById("total-tx").innerText =
-      data.transactions?.toLocaleString() || "—";
-
-    document.getElementById("tps").innerText = data.tps
-      ? data.tps.toFixed(2)
-      : "—";
-
-    document.getElementById("addresses").innerText =
-      data.addresses?.toLocaleString() || "—";
-  } catch (e) {
-    console.log("Metrics API unavailable", e);
-  }
-}
-loadNetworkStats();
