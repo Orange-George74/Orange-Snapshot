@@ -212,6 +212,31 @@ strong {
   font-weight: 600;
 }
 
+/* Games preview section */
+.section-subtitle {
+  color: #888;
+  font-size: 0.95rem;
+  margin: 0 0 16px 0;
+}
+
+.games-preview {
+  margin: 16px 0;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.games-image {
+  width: 100%;
+  display: block;
+  margin: 0;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 140, 0, 0.15);
+}
+
+.play-link {
+  display: inline-flex;
+}
+
 /* Timestamp text */
 .timestamp-text {
   text-align: center;

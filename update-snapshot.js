@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 
 const SNAPSHOT_PATH = path.join(import.meta.dirname, 'client/public/snapshot.json');
+const GAMES_IMAGE_PATH = path.join(import.meta.dirname, 'client/public/games-preview.png');
 
 function updateSnapshot() {
   const snapshot = {
@@ -18,6 +19,12 @@ function updateSnapshot() {
   console.log('Total Transactions:', snapshot.totalTransactions.toLocaleString());
   console.log('TPS (24h avg):', snapshot.tps24hAvg.toFixed(2));
   console.log('Active Addresses:', snapshot.activeAddresses.toLocaleString());
+  
+  // TODO: Add game image update logic here
+  // To update games-preview.png daily:
+  // 1. Fetch/screenshot from play.orangeweb3.com/tournament
+  // 2. Save to client/public/games-preview.png
+  console.log('\nNote: games-preview.png requires manual update or API integration');
 }
 
 updateSnapshot();
