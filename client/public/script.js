@@ -67,14 +67,7 @@ function loadData() {
   document.getElementById("contributors").innerText = "Active";
   document.getElementById("builders").innerText = "Increasing";
 
-  // Pulse summary
-  const summary = document.getElementById("pulse-summary");
-  summary.innerHTML = `
-    <li>Network activity remains strong</li>
-    <li>Usage trends continue upward</li>
-    <li>Builders actively shipping</li>
-    <li>Live apps driving real transactions</li>
-  `;
+  // Pulse summary - static content, no JS update needed
 }
 
 // Initialize on page load
