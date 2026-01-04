@@ -1,58 +1,223 @@
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   font-family: Inter, system-ui, sans-serif;
   background: #0b0b0b;
   color: #ffffff;
+  min-height: 100vh;
+}
+
+/* Gradient glow at top of page */
+body::before {
+  content: "";
+  position: fixed;
+  top: -200px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 500px;
+  background: radial-gradient(ellipse, rgba(255, 140, 0, 0.15) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .container {
   max-width: 900px;
   margin: auto;
-  padding: 20px;
+  padding: 40px 20px;
+  position: relative;
+  z-index: 1;
 }
 
 header {
-  margin-bottom: 30px;
+  margin-bottom: 40px;
+  text-align: center;
 }
 
 h1 {
-  color: #ff8c00;
-  margin-bottom: 5px;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #ff8c00 0%, #ffb347 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .subtitle {
-  color: #aaa;
+  color: #888;
+  font-size: 1.1rem;
 }
 
 .card {
-  background: #141414;
-  border-radius: 12px;
-  padding: 20px;
-  margin-bottom: 20px;
+  background: linear-gradient(145deg, #161616 0%, #111111 100%);
+  border: 1px solid rgba(255, 140, 0, 0.1);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 
+    0 4px 24px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    0 0 40px rgba(255, 140, 0, 0.05),
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset;
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 15px;
+  gap: 20px;
 }
 
-h2,
+.grid > div {
+  background: rgba(255, 140, 0, 0.03);
+  border: 1px solid rgba(255, 140, 0, 0.08);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  transition: background 0.2s ease;
+}
+
+.grid > div:hover {
+  background: rgba(255, 140, 0, 0.06);
+}
+
+.grid > div h3 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 8px 0;
+  color: #ff8c00;
+  opacity: 0.8;
+}
+
+.grid > div p {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0;
+  color: #fff;
+}
+
+h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #ff8c00;
+  margin: 0 0 16px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+h2::before {
+  content: "";
+  width: 4px;
+  height: 20px;
+  background: linear-gradient(180deg, #ff8c00, #ff6b00);
+  border-radius: 2px;
+}
+
 h3 {
   color: #ff8c00;
 }
 
 img {
   max-width: 100%;
-  border-radius: 8px;
-  margin-top: 10px;
+  border-radius: 12px;
+  margin-top: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 a {
-  color: #ff8c00;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #0b0b0b;
+  background: linear-gradient(135deg, #ff8c00 0%, #ff6b00 100%);
   text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-top: 16px;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(255, 140, 0, 0.3);
+}
+
+a:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(255, 140, 0, 0.4);
+  background: linear-gradient(135deg, #ffa533 0%, #ff8c00 100%);
+}
+
+a:active {
+  transform: translateY(0);
 }
 
 ul {
-  padding-left: 20px;
+  padding-left: 0;
+  list-style: none;
+  margin: 0;
+}
+
+ul li {
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.02);
+  border-left: 3px solid rgba(255, 140, 0, 0.3);
+  margin-bottom: 8px;
+  border-radius: 0 8px 8px 0;
+  transition: all 0.2s ease;
+}
+
+ul li:hover {
+  background: rgba(255, 140, 0, 0.05);
+  border-left-color: #ff8c00;
+}
+
+ul li:last-child {
+  margin-bottom: 0;
+}
+
+strong {
+  color: #ff8c00;
+}
+
+/* Tip banner style for specific elements */
+#signal-title {
+  background: linear-gradient(90deg, rgba(255, 140, 0, 0.1) 0%, rgba(255, 140, 0, 0.02) 100%);
+  border: 1px solid rgba(255, 140, 0, 0.15);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  color: #ccc;
+  margin: 0 0 12px 0;
+}
+
+#signal-title::before {
+  content: "Signal: ";
+  color: #ff8c00;
+  font-weight: 600;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 1.8rem;
+  }
+  
+  .card {
+    padding: 20px;
+  }
+  
+  .grid > div p {
+    font-size: 1.25rem;
+  }
 }
