@@ -28,9 +28,22 @@ function loadData() {
   document.getElementById("signal-chart").src = signal.chart;
 
   // Network snapshot (static placeholders for now)
-  document.getElementById("total-tx").innerText = "9.5M+";
-  document.getElementById("tps").innerText = "High & stable";
-  document.getElementById("addresses").innerText = "1.2M+";
+  async function loadNetworkStats() {
+    try {
+      const res = await fetch("https://subnets.avax.network/api/subnet/orange");
+      const data = await res.json();
+
+      document.getElementById("total-tx").innerText =
+        data.totalTransactions?.toLocaleString() || "—";
+
+      document.getElementById("tps").innerText = data.tps?.toFixed(2) || "—";
+
+      document.getElementById("addresses").innerText =
+        data.totalAddresses?.toLocaleString() || "—";
+    } catch (e) {
+      console.log("Network stats unavailable");
+    }
+  }
 
   // Builder data
   document.getElementById("projects").innerText = "Growing";
@@ -48,3 +61,24 @@ function loadData() {
 }
 
 loadData();
+async function loadNetworkStats() {
+  try {
+    const res = await fetch(
+      "https://metrics-api.avax.network/v2/networks/orange/summary",
+    );
+    const data = await res.json();
+
+    document.getElementById("total-tx").innerText =
+      data.transactions?.toLocaleString() || "—";
+
+    document.getElementById("tps").innerText = data.tps
+      ? data.tps.toFixed(2)
+      : "—";
+
+    document.getElementById("addresses").innerText =
+      data.addresses?.toLocaleString() || "—";
+  } catch (e) {
+    console.log("Metrics API unavailable", e);
+  }
+}
+loadNetworkStats();
