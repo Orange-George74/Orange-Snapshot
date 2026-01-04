@@ -10,6 +10,15 @@ function formatTps(num) {
   return Number(num).toFixed(2);
 }
 
+// Format timestamp to "HH:MM UTC"
+function formatTimestamp(isoString) {
+  if (!isoString) return null;
+  const date = new Date(isoString);
+  const hours = date.getUTCHours().toString().padStart(2, '0');
+  const minutes = date.getUTCMinutes().toString().padStart(2, '0');
+  return `${hours}:${minutes} UTC`;
+}
+
 // Load snapshot data from JSON file
 async function loadSnapshot() {
   try {
@@ -19,6 +28,15 @@ async function loadSnapshot() {
     document.getElementById("totalTransactions").innerText = formatNumber(data.totalTransactions);
     document.getElementById("tps").innerText = formatTps(data.tps24hAvg);
     document.getElementById("activeAddresses").innerText = formatNumber(data.activeAddresses);
+
+    // Display timestamp
+    const timestampEl = document.getElementById("snapshot-timestamp");
+    const formattedTime = formatTimestamp(data.timestamp);
+    if (formattedTime) {
+      timestampEl.innerText = `Snapshot taken at ${formattedTime}`;
+    } else {
+      timestampEl.style.display = "none";
+    }
 
   } catch (error) {
     console.error("Error loading snapshot:", error);
