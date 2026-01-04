@@ -2,9 +2,13 @@ import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { serveStatic } from "./static";
 import { createServer } from "http";
+import path from "path";
 
 const app = express();
 const httpServer = createServer(app);
+
+// Serve static files from client/public (for simple HTML/CSS/JS)
+app.use(express.static(path.resolve(import.meta.dirname, "../client/public")));
 
 declare module "http" {
   interface IncomingMessage {
