@@ -9,8 +9,7 @@ const SCREENSHOT_SOURCES = [
   {
     name: 'Orange Play',
     url: 'https://play.orangeweb3.com/tournament',
-    filename: 'games-preview.png',
-    clipHeight: 700
+    filename: 'games-preview.png'
   },
   {
     name: 'Vibe Coding List',
