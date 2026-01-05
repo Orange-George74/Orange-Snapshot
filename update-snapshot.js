@@ -2,11 +2,29 @@ import fs from 'fs';
 import path from 'path';
 import puppeteer from 'puppeteer';
 
-const SNAPSHOT_PATH = path.join(import.meta.dirname, 'client/public/snapshot.json');
-const GAMES_IMAGE_PATH = path.join(import.meta.dirname, 'client/public/games-preview.png');
+const PUBLIC_DIR = path.join(import.meta.dirname, 'client/public');
+const SNAPSHOT_PATH = path.join(PUBLIC_DIR, 'snapshot.json');
 
-async function captureGamesScreenshot() {
-  console.log('\nCapturing games screenshot from play.orangeweb3.com...');
+const SCREENSHOT_SOURCES = [
+  {
+    name: 'Orange Play',
+    url: 'https://play.orangeweb3.com/tournament',
+    filename: 'games-preview.png'
+  },
+  {
+    name: 'Vibe Coding List',
+    url: 'https://www.vibecodinglist.com',
+    filename: 'vibecodinglist-preview.png'
+  },
+  {
+    name: 'Orange Mainnet',
+    url: 'https://subnets.avax.network/orange',
+    filename: 'mainnet-preview.png'
+  }
+];
+
+async function captureScreenshot(source) {
+  console.log(`\nCapturing screenshot from ${source.name}...`);
   
   try {
     const browser = await puppeteer.launch({
@@ -15,10 +33,9 @@ async function captureGamesScreenshot() {
     });
     
     const page = await browser.newPage();
-    // Wider viewport to see all 3 game cards
     await page.setViewport({ width: 1400, height: 900 });
     
-    await page.goto('https://play.orangeweb3.com/tournament', {
+    await page.goto(source.url, {
       waitUntil: 'networkidle2',
       timeout: 30000
     });
@@ -26,40 +43,70 @@ async function captureGamesScreenshot() {
     // Wait for page to load fully
     await new Promise(r => setTimeout(r, 5000));
     
+    const imagePath = path.join(PUBLIC_DIR, source.filename);
+    
     // Take full page screenshot
     await page.screenshot({
-      path: GAMES_IMAGE_PATH,
+      path: imagePath,
       type: 'png',
       fullPage: true
     });
     
-    console.log('Games screenshot saved successfully!');
     await browser.close();
-    return true;
+    
+    console.log(`${source.name} screenshot saved successfully!`);
+    return {
+      source: source.name,
+      url: source.url,
+      filename: source.filename,
+      capturedAt: new Date().toISOString(),
+      success: true
+    };
   } catch (error) {
-    console.error('Failed to capture screenshot:', error.message);
-    return false;
+    console.error(`Failed to capture ${source.name}:`, error.message);
+    return {
+      source: source.name,
+      url: source.url,
+      filename: source.filename,
+      capturedAt: new Date().toISOString(),
+      success: false,
+      error: error.message
+    };
   }
 }
 
 async function updateSnapshot() {
+  const timestamp = new Date().toISOString();
+  
+  // Network data (placeholder - can be replaced with real API calls)
   const snapshot = {
-    timestamp: new Date().toISOString(),
+    timestamp,
     totalTransactions: 9500000 + Math.floor(Math.random() * 50000),
     tps24hAvg: 4.2 + (Math.random() * 0.5 - 0.25),
-    activeAddresses: 1200000 + Math.floor(Math.random() * 10000)
+    activeAddresses: 1200000 + Math.floor(Math.random() * 10000),
+    screenshots: []
   };
 
-  fs.writeFileSync(SNAPSHOT_PATH, JSON.stringify(snapshot, null, 2));
-  
   console.log('Snapshot updated successfully!');
   console.log('Timestamp:', snapshot.timestamp);
   console.log('Total Transactions:', snapshot.totalTransactions.toLocaleString());
   console.log('TPS (24h avg):', snapshot.tps24hAvg.toFixed(2));
   console.log('Active Addresses:', snapshot.activeAddresses.toLocaleString());
   
-  // Capture fresh games screenshot
-  await captureGamesScreenshot();
+  // Capture screenshots from all sources
+  console.log('\n--- Capturing Visual Snapshots ---');
+  for (const source of SCREENSHOT_SOURCES) {
+    const result = await captureScreenshot(source);
+    snapshot.screenshots.push(result);
+  }
+  
+  // Save snapshot with metadata
+  fs.writeFileSync(SNAPSHOT_PATH, JSON.stringify(snapshot, null, 2));
+  
+  console.log('\n--- Summary ---');
+  console.log(`Total screenshots: ${snapshot.screenshots.length}`);
+  console.log(`Successful: ${snapshot.screenshots.filter(s => s.success).length}`);
+  console.log(`Failed: ${snapshot.screenshots.filter(s => !s.success).length}`);
 }
 
 updateSnapshot();
