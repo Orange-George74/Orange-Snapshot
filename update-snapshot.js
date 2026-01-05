@@ -26,21 +26,23 @@ async function captureGamesScreenshot() {
     // Wait for page to load fully
     await new Promise(r => setTimeout(r, 5000));
     
-    // Scroll to bottom of page to ensure Browse Games section loads
-    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    // Take a debug full-page screenshot to see layout
+    await page.screenshot({
+      path: path.join(import.meta.dirname, 'client/public/debug-full.png'),
+      type: 'png',
+      fullPage: true
+    });
+    console.log('Debug full page screenshot saved');
+    
+    // Now capture the Browse Games section
+    // First scroll to make sure it's loaded
+    await page.evaluate(() => window.scrollTo(0, 1000));
     await new Promise(r => setTimeout(r, 2000));
     
-    // Scroll back up to Browse Games section area
-    await page.evaluate(() => window.scrollTo(0, 500));
-    await new Promise(r => setTimeout(r, 2000));
-    
-    // Take full page screenshot and crop to Browse Games area (bottom-left)
-    // Based on the page layout: Browse Games is at approximately y=450-650, x=0-500
+    // Take screenshot of current viewport
     await page.screenshot({
       path: GAMES_IMAGE_PATH,
-      type: 'png',
-      fullPage: false,
-      clip: { x: 60, y: 420, width: 450, height: 180 }
+      type: 'png'
     });
     
     console.log('Games screenshot saved successfully!');
