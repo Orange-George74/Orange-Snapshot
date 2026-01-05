@@ -13,7 +13,7 @@ const SCREENSHOT_SOURCES = [
   },
   {
     name: 'Vibe Coding List',
-    url: 'https://www.vibecodinglist.com',
+    url: 'https://vibecodinglist.com',
     filename: 'vibecodinglist-preview.png'
   },
   {
