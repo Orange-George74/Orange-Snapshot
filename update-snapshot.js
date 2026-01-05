@@ -14,7 +14,8 @@ const SCREENSHOT_SOURCES = [
   {
     name: 'Vibe Coding List',
     url: 'https://vibecodinglist.com',
-    filename: 'vibecodinglist-preview.png'
+    filename: 'vibecodinglist-preview.png',
+    clipHeight: 500
   },
   {
     name: 'Orange Mainnet',
@@ -45,12 +46,20 @@ async function captureScreenshot(source) {
     
     const imagePath = path.join(PUBLIC_DIR, source.filename);
     
-    // Take full page screenshot
-    await page.screenshot({
-      path: imagePath,
-      type: 'png',
-      fullPage: true
-    });
+    // Take screenshot (full page or clipped based on source config)
+    if (source.clipHeight) {
+      await page.screenshot({
+        path: imagePath,
+        type: 'png',
+        clip: { x: 0, y: 0, width: 1400, height: source.clipHeight }
+      });
+    } else {
+      await page.screenshot({
+        path: imagePath,
+        type: 'png',
+        fullPage: true
+      });
+    }
     
     await browser.close();
     
