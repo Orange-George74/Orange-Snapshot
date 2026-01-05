@@ -102,13 +102,39 @@ async function loadSnapshot() {
   }
 }
 
-function loadData() {
-  // Builder data
-  document.getElementById("projects").innerText = "Growing";
-  document.getElementById("contributors").innerText = "Active";
-  document.getElementById("builders").innerText = "Increasing";
+// Pool of bullish phrases for Orange Pulse section
+const PULSE_PHRASES = [
+  // Network activity
+  "Network activity showing strong momentum",
+  "Transaction volume continues to climb",
+  "Active addresses trending upward",
+  "Mainnet performance remains solid",
+  // VibeCodingList
+  "VibeCodingList community growing steadily",
+  "New projects joining the ecosystem",
+  "Developer engagement on the rise",
+  // Games & apps
+  "Orange Play tournaments gaining traction",
+  "Gaming activity shows healthy growth",
+  // Partners & ecosystem
+  "Partner integrations expanding",
+  "Ecosystem development accelerating",
+  "Builder momentum continues strong",
+  // General positive
+  "Positive signals across all metrics",
+  "Community sentiment remains bullish",
+  "Infrastructure scaling smoothly"
+];
+
+// Select random phrases for the pulse summary
+function loadPulseSummary() {
+  const shuffled = [...PULSE_PHRASES].sort(() => Math.random() - 0.5);
+  const selected = shuffled.slice(0, 3);
+  
+  const ul = document.getElementById("pulse-summary");
+  ul.innerHTML = selected.map(phrase => `<li>${phrase}</li>`).join('');
 }
 
 // Initialize on page load
 loadSnapshot();
-loadData();
+loadPulseSummary();
