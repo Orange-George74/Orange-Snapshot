@@ -15,7 +15,7 @@ const SCREENSHOT_SOURCES = [
     name: 'Vibe Coding List',
     url: 'https://vibecodinglist.com',
     filename: 'vibecodinglist-preview.png',
-    clipHeight: 600
+    clipHeight: 750
   },
   {
     name: 'Orange Mainnet',
