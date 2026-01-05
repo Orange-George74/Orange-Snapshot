@@ -14,31 +14,34 @@ function runUpdate() {
   });
 }
 
-function getMillisecondsUntilMidnightUTC() {
+function getMillisecondsUntilNextRun() {
   const now = new Date();
-  const tomorrow = new Date(now);
-  tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
-  tomorrow.setUTCHours(0, 0, 0, 0);
-  return tomorrow.getTime() - now.getTime();
+  const currentHour = now.getUTCHours();
+  
+  const next = new Date(now);
+  if (currentHour < 12) {
+    next.setUTCHours(12, 0, 0, 0);
+  } else {
+    next.setUTCDate(next.getUTCDate() + 1);
+    next.setUTCHours(0, 0, 0, 0);
+  }
+  return { ms: next.getTime() - now.getTime(), nextTime: next };
 }
 
-function scheduleDaily() {
-  // Run immediately on start
+function scheduleTwiceDaily() {
   runUpdate();
   
-  // Calculate time until next midnight UTC
-  const msUntilMidnight = getMillisecondsUntilMidnightUTC();
-  const hoursUntil = (msUntilMidnight / 1000 / 60 / 60).toFixed(2);
-  console.log(`Next update scheduled in ${hoursUntil} hours (at 00:00 UTC)`);
+  const { ms, nextTime } = getMillisecondsUntilNextRun();
+  const hoursUntil = (ms / 1000 / 60 / 60).toFixed(2);
+  const nextTimeStr = nextTime.toISOString().slice(11, 16);
+  console.log(`Next update scheduled in ${hoursUntil} hours (at ${nextTimeStr} UTC)`);
   
-  // Schedule first run at midnight UTC
   setTimeout(() => {
     runUpdate();
-    // Then run every 24 hours
-    setInterval(runUpdate, 24 * 60 * 60 * 1000);
-  }, msUntilMidnight);
+    setInterval(runUpdate, 12 * 60 * 60 * 1000);
+  }, ms);
 }
 
-console.log('Daily Snapshot Scheduler Started');
-console.log('================================');
-scheduleDaily();
+console.log('Snapshot Scheduler Started (every 12 hours)');
+console.log('============================================');
+scheduleTwiceDaily();
