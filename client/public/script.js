@@ -52,10 +52,10 @@ function updateScreenshots(screenshots) {
       img.src = screenshot.filename;
     }
     
-    // Update link href if provided by API
+    // Update link to open image in new tab (for full-size viewing)
     const link = document.querySelector(`[data-testid="${mapping.linkTestId}"]`);
-    if (link && screenshot.url) {
-      link.href = screenshot.url;
+    if (link && screenshot.filename) {
+      link.href = screenshot.filename;
     }
     
     // Show capture timestamp
