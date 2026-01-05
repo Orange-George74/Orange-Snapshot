@@ -1,28 +1,28 @@
 {
-  "timestamp": "2026-01-05T04:53:31.298Z",
-  "totalTransactions": 9504074,
-  "tps24hAvg": 4.012439820423761,
-  "activeAddresses": 1202933,
+  "timestamp": "2026-01-05T04:59:50.234Z",
+  "totalTransactions": 9518594,
+  "tps24hAvg": 4.437220385926836,
+  "activeAddresses": 1203396,
   "screenshots": [
     {
       "source": "Orange Play",
       "url": "https://play.orangeweb3.com/tournament",
       "filename": "games-preview.png",
-      "capturedAt": "2026-01-05T04:53:42.373Z",
+      "capturedAt": "2026-01-05T05:00:00.658Z",
       "success": true
     },
     {
       "source": "Vibe Coding List",
       "url": "https://vibecodinglist.com",
       "filename": "vibecodinglist-preview.png",
-      "capturedAt": "2026-01-05T04:53:55.031Z",
+      "capturedAt": "2026-01-05T05:00:13.907Z",
       "success": true
     },
     {
       "source": "Orange Mainnet",
       "url": "https://subnets.avax.network/orange",
       "filename": "mainnet-preview.png",
-      "capturedAt": "2026-01-05T04:54:10.971Z",
+      "capturedAt": "2026-01-05T05:00:28.864Z",
       "success": true
     }
   ]
