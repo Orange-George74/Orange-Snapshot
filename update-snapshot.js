@@ -23,12 +23,6 @@ const SCREENSHOT_SOURCES = [
     url: 'https://subnets.avax.network/orange',
     filename: 'mainnet-preview.png',
     clipHeight: 750
-  },
-  {
-    name: 'Orange Decoder',
-    url: 'https://orange-decoder.replit.app/',
-    filename: 'decoder-preview.png',
-    clipHeight: 800
   }
 ];
 
