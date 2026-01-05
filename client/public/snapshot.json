@@ -1,28 +1,35 @@
 {
-  "timestamp": "2026-01-05T05:08:27.686Z",
-  "totalTransactions": 9535217,
-  "tps24hAvg": 4.4138106950458145,
-  "activeAddresses": 1204924,
+  "timestamp": "2026-01-05T14:52:35.933Z",
+  "totalTransactions": 9535155,
+  "tps24hAvg": 4.227593373199506,
+  "activeAddresses": 1203940,
   "screenshots": [
+    {
+      "source": "Orange Metrics",
+      "url": "https://build.avax.network/stats/l1/orange#overview",
+      "filename": "metrics-preview.png",
+      "capturedAt": "2026-01-05T14:52:47.585Z",
+      "success": true
+    },
     {
       "source": "Orange Play",
       "url": "https://play.orangeweb3.com/tournament",
       "filename": "games-preview.png",
-      "capturedAt": "2026-01-05T05:08:38.777Z",
+      "capturedAt": "2026-01-05T14:52:58.515Z",
       "success": true
     },
     {
       "source": "Vibe Coding List",
       "url": "https://vibecodinglist.com",
       "filename": "vibecodinglist-preview.png",
-      "capturedAt": "2026-01-05T05:08:52.143Z",
+      "capturedAt": "2026-01-05T14:53:12.790Z",
       "success": true
     },
     {
       "source": "Orange Mainnet",
       "url": "https://subnets.avax.network/orange",
       "filename": "mainnet-preview.png",
-      "capturedAt": "2026-01-05T05:09:06.703Z",
+      "capturedAt": "2026-01-05T14:53:26.443Z",
       "success": true
     }
   ]

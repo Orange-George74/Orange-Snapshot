@@ -21,6 +21,11 @@ function formatTimestamp(isoString) {
 
 // Map source names to DOM elements
 const SOURCE_MAP = {
+  'Orange Metrics': {
+    imgTestId: 'img-orange-metrics',
+    metaTestId: 'meta-orange-metrics',
+    linkTestId: 'link-orange-metrics'
+  },
   'Orange Play': {
     imgTestId: 'img-orange-play',
     metaTestId: 'meta-orange-play',
@@ -97,28 +102,11 @@ async function loadSnapshot() {
   }
 }
 
-// Strongest signal display
-function getStrongestSignal() {
-  const signals = [
-    { name: "Transactions", chart: "https://build.avax.network/assets/transactions.png" },
-    { name: "Active Addresses", chart: "https://build.avax.network/assets/addresses.png" },
-    { name: "TPS", chart: "https://build.avax.network/assets/tps.png" },
-  ];
-  return signals[Math.floor(Math.random() * signals.length)];
-}
-
 function loadData() {
-  // Strongest signal
-  const signal = getStrongestSignal();
-  document.getElementById("signal-title").innerText = `Today's strongest signal: ${signal.name}`;
-  document.getElementById("signal-chart").src = signal.chart;
-
   // Builder data
   document.getElementById("projects").innerText = "Growing";
   document.getElementById("contributors").innerText = "Active";
   document.getElementById("builders").innerText = "Increasing";
-
-  // Pulse summary - static content, no JS update needed
 }
 
 // Initialize on page load

@@ -7,6 +7,12 @@ const SNAPSHOT_PATH = path.join(PUBLIC_DIR, 'snapshot.json');
 
 const SCREENSHOT_SOURCES = [
   {
+    name: 'Orange Metrics',
+    url: 'https://build.avax.network/stats/l1/orange#overview',
+    filename: 'metrics-preview.png',
+    clipHeight: 800
+  },
+  {
     name: 'Orange Play',
     url: 'https://play.orangeweb3.com/tournament',
     filename: 'games-preview.png'
