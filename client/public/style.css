@@ -219,10 +219,21 @@ strong {
   margin: 0 0 16px 0;
 }
 
-.games-preview {
+.games-preview-link {
+  display: block;
   margin: 16px 0;
-  overflow: hidden;
+  padding: 0;
+  background: none;
+  box-shadow: none;
   border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.games-preview-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(255, 140, 0, 0.3);
 }
 
 .games-image {
