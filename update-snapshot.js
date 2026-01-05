@@ -23,38 +23,59 @@ async function captureGamesScreenshot() {
       timeout: 30000
     });
     
-    // Wait for page to load
-    await new Promise(r => setTimeout(r, 3000));
+    // Wait for page to load fully
+    await new Promise(r => setTimeout(r, 4000));
     
-    // Scroll down to find "Browse Games" section
-    await page.evaluate(() => {
-      // Scroll down significantly to reach Browse Games section
-      window.scrollTo(0, 800);
-    });
-    
-    await new Promise(r => setTimeout(r, 2000)); // Wait for scroll and images
-    
-    // Try to find and scroll to Browse Games specifically
-    const browseGamesFound = await page.evaluate(() => {
-      const elements = document.querySelectorAll('h1, h2, h3, div, span');
+    // Find the Browse Games section and capture it
+    const captured = await page.evaluate(() => {
+      // Find the Browse Games heading
+      const elements = document.querySelectorAll('*');
       for (const el of elements) {
         if (el.textContent && el.textContent.trim() === 'Browse Games') {
+          // Scroll to it and find the container with game cards
           el.scrollIntoView({ block: 'start' });
-          window.scrollBy(0, -20); // Small offset for header
           return true;
         }
       }
       return false;
     });
     
-    await new Promise(r => setTimeout(r, 2000)); // Wait after scroll
+    await new Promise(r => setTimeout(r, 2000)); // Wait for images to load
     
-    // Take screenshot - capture the game cards area
-    await page.screenshot({
-      path: GAMES_IMAGE_PATH,
-      type: 'png',
-      clip: { x: 100, y: 50, width: 1200, height: 380 }
+    // Get the bounding box of Browse Games section
+    const browseBox = await page.evaluate(() => {
+      const elements = document.querySelectorAll('*');
+      for (const el of elements) {
+        if (el.textContent && el.textContent.trim() === 'Browse Games') {
+          const rect = el.getBoundingClientRect();
+          // Capture from heading down to include the game cards
+          return {
+            x: Math.max(0, rect.x - 10),
+            y: rect.y,
+            width: 500,
+            height: 200
+          };
+        }
+      }
+      return null;
     });
+    
+    if (browseBox) {
+      await page.screenshot({
+        path: GAMES_IMAGE_PATH,
+        type: 'png',
+        clip: browseBox
+      });
+    } else {
+      // Fallback: scroll to bottom-left area
+      await page.evaluate(() => window.scrollTo(0, 600));
+      await new Promise(r => setTimeout(r, 1000));
+      await page.screenshot({
+        path: GAMES_IMAGE_PATH,
+        type: 'png',
+        clip: { x: 0, y: 300, width: 500, height: 250 }
+      });
+    }
     
     console.log('Games screenshot saved successfully!');
     await browser.close();
