@@ -1,35 +1,42 @@
 {
-  "timestamp": "2026-01-05T14:52:35.933Z",
-  "totalTransactions": 9535155,
-  "tps24hAvg": 4.227593373199506,
-  "activeAddresses": 1203940,
+  "timestamp": "2026-01-05T15:07:23.682Z",
+  "totalTransactions": 9518087,
+  "tps24hAvg": 4.330334758225742,
+  "activeAddresses": 1208632,
   "screenshots": [
     {
       "source": "Orange Metrics",
       "url": "https://build.avax.network/stats/l1/orange#overview",
       "filename": "metrics-preview.png",
-      "capturedAt": "2026-01-05T14:52:47.585Z",
+      "capturedAt": "2026-01-05T15:07:42.594Z",
       "success": true
     },
     {
       "source": "Orange Play",
       "url": "https://play.orangeweb3.com/tournament",
       "filename": "games-preview.png",
-      "capturedAt": "2026-01-05T14:52:58.515Z",
+      "capturedAt": "2026-01-05T15:08:00.757Z",
       "success": true
     },
     {
       "source": "Vibe Coding List",
       "url": "https://vibecodinglist.com",
       "filename": "vibecodinglist-preview.png",
-      "capturedAt": "2026-01-05T14:53:12.790Z",
+      "capturedAt": "2026-01-05T15:08:24.051Z",
       "success": true
     },
     {
       "source": "Orange Mainnet",
       "url": "https://subnets.avax.network/orange",
       "filename": "mainnet-preview.png",
-      "capturedAt": "2026-01-05T14:53:26.443Z",
+      "capturedAt": "2026-01-05T15:08:40.327Z",
+      "success": true
+    },
+    {
+      "source": "Orange Decoder",
+      "url": "https://orange-decoder.replit.app/",
+      "filename": "decoder-preview.png",
+      "capturedAt": "2026-01-05T15:08:51.312Z",
       "success": true
     }
   ]

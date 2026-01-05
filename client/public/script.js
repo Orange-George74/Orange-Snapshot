@@ -40,6 +40,11 @@ const SOURCE_MAP = {
     imgTestId: 'img-orange-mainnet',
     metaTestId: 'meta-orange-mainnet',
     linkTestId: 'link-orange-mainnet'
+  },
+  'Orange Decoder': {
+    imgTestId: 'img-orange-decoder',
+    metaTestId: 'meta-orange-decoder',
+    linkTestId: 'link-orange-decoder'
   }
 };
 
