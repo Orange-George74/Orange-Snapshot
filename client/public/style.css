@@ -57,6 +57,17 @@ h1 {
   font-size: 1.1rem;
 }
 
+.tagline {
+  color: rgba(255, 140, 0, 0.5);
+  font-size: 0.85rem;
+  margin-top: 8px;
+  line-height: 1.2;
+  transform: rotate(-2deg);
+  display: inline-block;
+  font-style: italic;
+  letter-spacing: 0.5px;
+}
+
 .card {
   background: linear-gradient(145deg, #161616 0%, #111111 100%);
   border: 1px solid rgba(255, 140, 0, 0.1);
