@@ -248,6 +248,14 @@ strong {
   display: inline-flex;
 }
 
+/* Snapshot metadata text */
+.snapshot-meta {
+  font-size: 0.75rem;
+  color: #666;
+  margin: 8px 0 0 0;
+  text-align: right;
+}
+
 /* Timestamp text */
 .timestamp-text {
   text-align: center;

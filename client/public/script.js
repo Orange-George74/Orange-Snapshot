@@ -19,6 +19,54 @@ function formatTimestamp(isoString) {
   return `${hours}:${minutes} UTC`;
 }
 
+// Map source names to DOM elements
+const SOURCE_MAP = {
+  'Orange Play': {
+    imgTestId: 'img-orange-play',
+    metaTestId: 'meta-orange-play',
+    linkTestId: 'link-orange-play'
+  },
+  'Vibe Coding List': {
+    imgTestId: 'img-vibe-coding',
+    metaTestId: 'meta-vibe-coding',
+    linkTestId: 'link-vibe-coding'
+  },
+  'Orange Mainnet': {
+    imgTestId: 'img-orange-mainnet',
+    metaTestId: 'meta-orange-mainnet',
+    linkTestId: 'link-orange-mainnet'
+  }
+};
+
+// Update screenshot images from snapshot data
+function updateScreenshots(screenshots) {
+  if (!screenshots || !Array.isArray(screenshots)) return;
+  
+  screenshots.forEach(screenshot => {
+    const mapping = SOURCE_MAP[screenshot.source];
+    if (!mapping) return;
+    
+    // Update image source (allows API to provide different URLs later)
+    const img = document.querySelector(`[data-testid="${mapping.imgTestId}"]`);
+    if (img && screenshot.filename) {
+      img.src = screenshot.filename;
+    }
+    
+    // Update link href if provided by API
+    const link = document.querySelector(`[data-testid="${mapping.linkTestId}"]`);
+    if (link && screenshot.url) {
+      link.href = screenshot.url;
+    }
+    
+    // Show capture timestamp
+    const meta = document.querySelector(`[data-testid="${mapping.metaTestId}"]`);
+    if (meta && screenshot.capturedAt) {
+      const time = formatTimestamp(screenshot.capturedAt);
+      meta.innerText = `Captured at ${time}`;
+    }
+  });
+}
+
 // Load snapshot data from JSON file
 async function loadSnapshot() {
   try {
@@ -37,6 +85,9 @@ async function loadSnapshot() {
     } else {
       timestampEl.style.display = "none";
     }
+    
+    // Update screenshots from metadata
+    updateScreenshots(data.screenshots);
 
   } catch (error) {
     console.error("Error loading snapshot:", error);
