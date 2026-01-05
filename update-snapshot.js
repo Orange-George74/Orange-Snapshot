@@ -28,23 +28,32 @@ async function captureGamesScreenshot() {
     
     // Scroll down to find "Browse Games" section
     await page.evaluate(() => {
-      const browseGames = [...document.querySelectorAll('h2, h3, div')]
-        .find(el => el.textContent.includes('Browse Games'));
-      if (browseGames) {
-        browseGames.scrollIntoView({ block: 'start' });
-      } else {
-        // Scroll down to get past the header
-        window.scrollBy(0, 500);
-      }
+      // Scroll down significantly to reach Browse Games section
+      window.scrollTo(0, 800);
     });
     
     await new Promise(r => setTimeout(r, 2000)); // Wait for scroll and images
     
-    // Take screenshot of the Browse Games section with all 3 cards
+    // Try to find and scroll to Browse Games specifically
+    const browseGamesFound = await page.evaluate(() => {
+      const elements = document.querySelectorAll('h1, h2, h3, div, span');
+      for (const el of elements) {
+        if (el.textContent && el.textContent.trim() === 'Browse Games') {
+          el.scrollIntoView({ block: 'start' });
+          window.scrollBy(0, -20); // Small offset for header
+          return true;
+        }
+      }
+      return false;
+    });
+    
+    await new Promise(r => setTimeout(r, 2000)); // Wait after scroll
+    
+    // Take screenshot - capture the game cards area
     await page.screenshot({
       path: GAMES_IMAGE_PATH,
       type: 'png',
-      clip: { x: 50, y: 100, width: 1300, height: 350 }
+      clip: { x: 100, y: 50, width: 1200, height: 380 }
     });
     
     console.log('Games screenshot saved successfully!');
