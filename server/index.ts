@@ -65,14 +65,14 @@ app.use((req, res, next) => {
 });
 
 (async () => {
+  log(`Starting server... NODE_ENV=${process.env.NODE_ENV || 'development'}`, "startup");
   await registerRoutes(httpServer, app);
 
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
     const status = err.status || err.statusCode || 500;
     const message = err.message || "Internal Server Error";
-
+    log(`Error: ${message}`, "error");
     res.status(status).json({ message });
-    throw err;
   });
 
   // importantly only setup vite in development and after
@@ -97,11 +97,16 @@ app.use((req, res, next) => {
       reusePort: true,
     },
     () => {
-      log(`serving on port ${port}`);
+      log(`Server listening on port ${port}`);
       
       // Start the screenshot scheduler (runs every 12 hours)
       if (process.env.NODE_ENV === "production") {
-        startScheduler();
+        try {
+          startScheduler();
+          log("Screenshot scheduler started successfully", "scheduler");
+        } catch (err) {
+          log(`Failed to start scheduler: ${err}`, "scheduler");
+        }
       }
     },
   );
