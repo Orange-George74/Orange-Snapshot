@@ -1,6 +1,7 @@
 import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { serveStatic } from "./static";
+import { startScheduler } from "./scheduler";
 import { createServer } from "http";
 import path from "path";
 
@@ -97,6 +98,11 @@ app.use((req, res, next) => {
     },
     () => {
       log(`serving on port ${port}`);
+      
+      // Start the screenshot scheduler (runs every 12 hours)
+      if (process.env.NODE_ENV === "production") {
+        startScheduler();
+      }
     },
   );
 })();
