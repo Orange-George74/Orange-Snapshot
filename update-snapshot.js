@@ -26,14 +26,39 @@ const SCREENSHOT_SOURCES = [
   }
 ];
 
+function getChromiumPath() {
+  const possiblePaths = [
+    process.env.PUPPETEER_EXECUTABLE_PATH,
+    '/nix/store/zi4f80l169xlmivz8vja8wlphq74qqk0-chromium-125.0.6422.141/bin/chromium',
+    '/usr/bin/chromium',
+    '/usr/bin/chromium-browser',
+    '/usr/bin/google-chrome'
+  ];
+  
+  for (const p of possiblePaths) {
+    if (p && fs.existsSync(p)) {
+      return p;
+    }
+  }
+  return null;
+}
+
 async function captureScreenshot(source) {
   console.log(`\nCapturing screenshot from ${source.name}...`);
   
   try {
-    const browser = await puppeteer.launch({
+    const executablePath = getChromiumPath();
+    const launchOptions = {
       headless: true,
-      args: ['--no-sandbox', '--disable-setuid-sandbox']
-    });
+      args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-gpu', '--disable-dev-shm-usage']
+    };
+    
+    if (executablePath) {
+      launchOptions.executablePath = executablePath;
+      console.log(`Using Chromium at: ${executablePath}`);
+    }
+    
+    const browser = await puppeteer.launch(launchOptions);
     
     const page = await browser.newPage();
     await page.setViewport({ width: 1400, height: 900 });
