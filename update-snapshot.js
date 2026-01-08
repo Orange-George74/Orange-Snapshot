@@ -1,8 +1,11 @@
 import fs from 'fs';
 import path from 'path';
 import puppeteer from 'puppeteer';
+import { fileURLToPath } from 'url';
+import { execSync } from 'child_process';
 
-const PUBLIC_DIR = path.join(import.meta.dirname, 'client/public');
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const PUBLIC_DIR = path.join(__dirname, 'client/public');
 const SNAPSHOT_PATH = path.join(PUBLIC_DIR, 'snapshot.json');
 
 const SCREENSHOT_SOURCES = [
@@ -27,8 +30,23 @@ const SCREENSHOT_SOURCES = [
 ];
 
 function getChromiumPath() {
+  // First check environment variable
+  if (process.env.PUPPETEER_EXECUTABLE_PATH && fs.existsSync(process.env.PUPPETEER_EXECUTABLE_PATH)) {
+    return process.env.PUPPETEER_EXECUTABLE_PATH;
+  }
+  
+  // Try to find chromium using 'which' command
+  try {
+    const chromiumPath = execSync('which chromium 2>/dev/null || which chromium-browser 2>/dev/null || which google-chrome 2>/dev/null', { encoding: 'utf8' }).trim();
+    if (chromiumPath && fs.existsSync(chromiumPath)) {
+      return chromiumPath;
+    }
+  } catch (e) {
+    // which command failed, try fallback paths
+  }
+  
+  // Fallback to common paths
   const possiblePaths = [
-    process.env.PUPPETEER_EXECUTABLE_PATH,
     '/nix/store/zi4f80l169xlmivz8vja8wlphq74qqk0-chromium-125.0.6422.141/bin/chromium',
     '/usr/bin/chromium',
     '/usr/bin/chromium-browser',
@@ -36,10 +54,12 @@ function getChromiumPath() {
   ];
   
   for (const p of possiblePaths) {
-    if (p && fs.existsSync(p)) {
+    if (fs.existsSync(p)) {
       return p;
     }
   }
+  
+  console.log('Warning: No Chromium found, will try using bundled Puppeteer browser');
   return null;
 }
 
