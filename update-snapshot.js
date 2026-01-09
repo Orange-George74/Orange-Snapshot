@@ -3,10 +3,13 @@ import path from 'path';
 import puppeteer from 'puppeteer';
 import { fileURLToPath } from 'url';
 import { execSync } from 'child_process';
+import { Storage } from '@google-cloud/storage';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, 'client/public');
 const SNAPSHOT_PATH = path.join(PUBLIC_DIR, 'snapshot.json');
+
+const REPLIT_SIDECAR_ENDPOINT = "http://127.0.0.1:1106";
 
 const SCREENSHOT_SOURCES = [
   {
@@ -29,23 +32,71 @@ const SCREENSHOT_SOURCES = [
   }
 ];
 
+function getStorageClient() {
+  return new Storage({
+    credentials: {
+      audience: "replit",
+      subject_token_type: "access_token",
+      token_url: `${REPLIT_SIDECAR_ENDPOINT}/token`,
+      type: "external_account",
+      credential_source: {
+        url: `${REPLIT_SIDECAR_ENDPOINT}/credential`,
+        format: {
+          type: "json",
+          subject_token_field_name: "access_token",
+        },
+      },
+      universe_domain: "googleapis.com",
+    },
+    projectId: "",
+  });
+}
+
+function getBucketInfo() {
+  const searchPaths = process.env.PUBLIC_OBJECT_SEARCH_PATHS || "";
+  const paths = searchPaths.split(",").map(p => p.trim()).filter(p => p.length > 0);
+  
+  if (paths.length === 0) {
+    return null;
+  }
+  
+  const firstPath = paths[0];
+  if (firstPath.startsWith("/")) {
+    const parts = firstPath.slice(1).split("/");
+    return {
+      bucketName: parts[0],
+      publicDir: parts.slice(1).join("/")
+    };
+  }
+  return null;
+}
+
+async function uploadToStorage(storage, bucketName, objectPath, buffer, contentType) {
+  const bucket = storage.bucket(bucketName);
+  const file = bucket.file(objectPath);
+  
+  await file.save(buffer, {
+    contentType,
+    metadata: {
+      cacheControl: 'public, max-age=3600',
+    },
+  });
+  
+  console.log(`Uploaded to: ${bucketName}/${objectPath}`);
+}
+
 function getChromiumPath() {
-  // First check environment variable
   if (process.env.PUPPETEER_EXECUTABLE_PATH && fs.existsSync(process.env.PUPPETEER_EXECUTABLE_PATH)) {
     return process.env.PUPPETEER_EXECUTABLE_PATH;
   }
   
-  // Try to find chromium using 'which' command
   try {
     const chromiumPath = execSync('which chromium 2>/dev/null || which chromium-browser 2>/dev/null || which google-chrome 2>/dev/null', { encoding: 'utf8' }).trim();
     if (chromiumPath && fs.existsSync(chromiumPath)) {
       return chromiumPath;
     }
-  } catch (e) {
-    // which command failed, try fallback paths
-  }
+  } catch (e) {}
   
-  // Fallback to common paths
   const possiblePaths = [
     '/nix/store/zi4f80l169xlmivz8vja8wlphq74qqk0-chromium-125.0.6422.141/bin/chromium',
     '/usr/bin/chromium',
@@ -63,7 +114,7 @@ function getChromiumPath() {
   return null;
 }
 
-async function captureScreenshot(source) {
+async function captureScreenshot(source, storage, bucketInfo) {
   console.log(`\nCapturing screenshot from ${source.name}...`);
   
   try {
@@ -79,7 +130,6 @@ async function captureScreenshot(source) {
     }
     
     const browser = await puppeteer.launch(launchOptions);
-    
     const page = await browser.newPage();
     await page.setViewport({ width: 1400, height: 900 });
     
@@ -88,27 +138,31 @@ async function captureScreenshot(source) {
       timeout: 30000
     });
     
-    // Wait for page to load fully
     await new Promise(r => setTimeout(r, 5000));
     
-    const imagePath = path.join(PUBLIC_DIR, source.filename);
-    
-    // Take screenshot (full page or clipped based on source config)
+    let screenshotBuffer;
     if (source.clipHeight) {
-      await page.screenshot({
-        path: imagePath,
+      screenshotBuffer = await page.screenshot({
         type: 'png',
         clip: { x: 0, y: 0, width: 1400, height: source.clipHeight }
       });
     } else {
-      await page.screenshot({
-        path: imagePath,
+      screenshotBuffer = await page.screenshot({
         type: 'png',
         fullPage: true
       });
     }
     
     await browser.close();
+    
+    const localPath = path.join(PUBLIC_DIR, source.filename);
+    fs.writeFileSync(localPath, screenshotBuffer);
+    console.log(`Saved locally: ${localPath}`);
+    
+    if (storage && bucketInfo) {
+      const objectPath = `${bucketInfo.publicDir}/${source.filename}`;
+      await uploadToStorage(storage, bucketInfo.bucketName, objectPath, screenshotBuffer, 'image/png');
+    }
     
     console.log(`${source.name} screenshot saved successfully!`);
     return {
@@ -134,7 +188,21 @@ async function captureScreenshot(source) {
 async function updateSnapshot() {
   const timestamp = new Date().toISOString();
   
-  // Network data (placeholder - can be replaced with real API calls)
+  let storage = null;
+  let bucketInfo = null;
+  
+  try {
+    bucketInfo = getBucketInfo();
+    if (bucketInfo) {
+      storage = getStorageClient();
+      console.log(`Object Storage configured: ${bucketInfo.bucketName}/${bucketInfo.publicDir}`);
+    } else {
+      console.log('Object Storage not configured, saving locally only');
+    }
+  } catch (error) {
+    console.log('Object Storage not available:', error.message);
+  }
+  
   const snapshot = {
     timestamp,
     totalTransactions: 9500000 + Math.floor(Math.random() * 50000),
@@ -149,15 +217,24 @@ async function updateSnapshot() {
   console.log('TPS (24h avg):', snapshot.tps24hAvg.toFixed(2));
   console.log('Active Addresses:', snapshot.activeAddresses.toLocaleString());
   
-  // Capture screenshots from all sources
   console.log('\n--- Capturing Visual Snapshots ---');
   for (const source of SCREENSHOT_SOURCES) {
-    const result = await captureScreenshot(source);
+    const result = await captureScreenshot(source, storage, bucketInfo);
     snapshot.screenshots.push(result);
   }
   
-  // Save snapshot with metadata
   fs.writeFileSync(SNAPSHOT_PATH, JSON.stringify(snapshot, null, 2));
+  
+  if (storage && bucketInfo) {
+    try {
+      const snapshotBuffer = Buffer.from(JSON.stringify(snapshot, null, 2));
+      const objectPath = `${bucketInfo.publicDir}/snapshot.json`;
+      await uploadToStorage(storage, bucketInfo.bucketName, objectPath, snapshotBuffer, 'application/json');
+      console.log('Snapshot metadata uploaded to Object Storage');
+    } catch (error) {
+      console.error('Failed to upload snapshot.json:', error.message);
+    }
+  }
   
   console.log('\n--- Summary ---');
   console.log(`Total screenshots: ${snapshot.screenshots.length}`);

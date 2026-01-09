@@ -56,16 +56,24 @@ function updateScreenshots(screenshots) {
     const mapping = SOURCE_MAP[screenshot.source];
     if (!mapping) return;
     
-    // Update image source (allows API to provide different URLs later)
+    // Use storage endpoint for persistent images
+    const storagePath = `/storage/${screenshot.filename}`;
+    
+    // Update image source - use storage endpoint for persistent images
     const img = document.querySelector(`[data-testid="${mapping.imgTestId}"]`);
     if (img && screenshot.filename) {
-      img.src = screenshot.filename;
+      img.src = storagePath;
+      // Fallback to local file if storage fails
+      img.onerror = function() {
+        this.src = screenshot.filename;
+        this.onerror = null;
+      };
     }
     
     // Update link to open image in new tab (for full-size viewing)
     const link = document.querySelector(`[data-testid="${mapping.linkTestId}"]`);
     if (link && screenshot.filename) {
-      link.href = screenshot.filename;
+      link.href = storagePath;
     }
     
     // Show capture timestamp
@@ -77,12 +85,17 @@ function updateScreenshots(screenshots) {
   });
 }
 
-// Load snapshot data from JSON file
+// Load snapshot data from JSON file (try storage first, fallback to local)
 async function loadSnapshot() {
   try {
-    const response = await fetch("/snapshot.json");
+    let response = await fetch("/storage/snapshot.json");
+    
+    // Fallback to local file if storage fails
+    if (!response.ok) {
+      response = await fetch("/snapshot.json");
+    }
+    
     const data = await response.json();
-
 
     // Display timestamp
     const timestampEl = document.getElementById("snapshot-timestamp");
