@@ -134,6 +134,50 @@ function loadPulseSummary() {
   ul.innerHTML = selected.map(phrase => `<li>${phrase}</li>`).join('');
 }
 
+// Calculate time until next update (00:00 or 12:00 UTC)
+function getTimeUntilNextUpdate() {
+  const now = new Date();
+  const currentHour = now.getUTCHours();
+  
+  const next = new Date(now);
+  if (currentHour < 12) {
+    next.setUTCHours(12, 0, 0, 0);
+  } else {
+    next.setUTCDate(next.getUTCDate() + 1);
+    next.setUTCHours(0, 0, 0, 0);
+  }
+  
+  return next.getTime() - now.getTime();
+}
+
+// Format milliseconds to HH:MM:SS
+function formatCountdown(ms) {
+  if (ms <= 0) return "00:00:00";
+  
+  const totalSeconds = Math.floor(ms / 1000);
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+  
+  return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+}
+
+// Update countdown timer
+function updateCountdown() {
+  const ms = getTimeUntilNextUpdate();
+  const countdownEl = document.getElementById('countdown-time');
+  if (countdownEl) {
+    countdownEl.textContent = formatCountdown(ms);
+  }
+}
+
+// Initialize countdown timer
+function startCountdown() {
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+}
+
 // Initialize on page load
 loadSnapshot();
 loadPulseSummary();
+startCountdown();

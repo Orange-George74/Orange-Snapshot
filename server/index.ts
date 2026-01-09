@@ -100,13 +100,11 @@ app.use((req, res, next) => {
       log(`Server listening on port ${port}`);
       
       // Start the screenshot scheduler (runs every 12 hours)
-      if (process.env.NODE_ENV === "production") {
-        try {
-          startScheduler();
-          log("Screenshot scheduler started successfully", "scheduler");
-        } catch (err) {
-          log(`Failed to start scheduler: ${err}`, "scheduler");
-        }
+      try {
+        startScheduler();
+        log("Screenshot scheduler started successfully", "scheduler");
+      } catch (err) {
+        log(`Failed to start scheduler: ${err}`, "scheduler");
       }
     },
   );
