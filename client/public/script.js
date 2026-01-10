@@ -56,8 +56,9 @@ function updateScreenshots(screenshots) {
     const mapping = SOURCE_MAP[screenshot.source];
     if (!mapping) return;
     
-    // Use storage endpoint for persistent images
-    const storagePath = `/storage/${screenshot.filename}`;
+    // Use storage endpoint for persistent images with cache-busting
+    const cacheBust = screenshot.capturedAt ? `?t=${new Date(screenshot.capturedAt).getTime()}` : `?t=${Date.now()}`;
+    const storagePath = `/storage/${screenshot.filename}${cacheBust}`;
     
     // Update image source - use storage endpoint for persistent images
     const img = document.querySelector(`[data-testid="${mapping.imgTestId}"]`);
@@ -65,7 +66,7 @@ function updateScreenshots(screenshots) {
       img.src = storagePath;
       // Fallback to local file if storage fails
       img.onerror = function() {
-        this.src = screenshot.filename;
+        this.src = screenshot.filename + cacheBust;
         this.onerror = null;
       };
     }
@@ -88,11 +89,13 @@ function updateScreenshots(screenshots) {
 // Load snapshot data from JSON file (try storage first, fallback to local)
 async function loadSnapshot() {
   try {
-    let response = await fetch("/storage/snapshot.json");
+    // Add cache-busting to always get fresh data
+    const cacheBust = `?t=${Date.now()}`;
+    let response = await fetch("/storage/snapshot.json" + cacheBust);
     
     // Fallback to local file if storage fails
     if (!response.ok) {
-      response = await fetch("/snapshot.json");
+      response = await fetch("/snapshot.json" + cacheBust);
     }
     
     const data = await response.json();
