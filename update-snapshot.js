@@ -16,19 +16,22 @@ const SCREENSHOT_SOURCES = [
     name: 'Orange Metrics',
     url: 'https://build.avax.network/stats/l1/orange#overview',
     filename: 'metrics-preview.png',
-    clipHeight: 800
+    clipHeight: 800,
+    waitTime: 5000
   },
   {
     name: 'Vibe Coding List',
     url: 'https://vibecodinglist.com',
     filename: 'vibecodinglist-preview.png',
-    clipHeight: 750
+    clipHeight: 750,
+    waitTime: 5000
   },
   {
     name: 'Orange Mainnet',
     url: 'https://subnets.avax.network/orange',
     filename: 'mainnet-preview.png',
-    clipHeight: 750
+    clipHeight: 750,
+    waitTime: 15000  // Longer wait for dynamic blockchain data to load
   }
 ];
 
@@ -138,7 +141,9 @@ async function captureScreenshot(source, storage, bucketInfo) {
       timeout: 30000
     });
     
-    await new Promise(r => setTimeout(r, 5000));
+    // Wait for dynamic content to load (longer for blockchain pages)
+    const waitTime = source.waitTime || 5000;
+    await new Promise(r => setTimeout(r, waitTime));
     
     let screenshotBuffer;
     if (source.clipHeight) {
