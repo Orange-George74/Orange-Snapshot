@@ -31,7 +31,8 @@ const SCREENSHOT_SOURCES = [
     url: 'https://subnets.avax.network/orange',
     filename: 'mainnet-preview.png',
     clipHeight: 750,
-    waitTime: 15000  // Longer wait for dynamic blockchain data to load
+    waitTime: 15000,
+    waitForSelector: true  // Wait for actual block data to load
   }
 ];
 
@@ -141,9 +142,22 @@ async function captureScreenshot(source, storage, bucketInfo) {
       timeout: 30000
     });
     
-    // Wait for dynamic content to load (longer for blockchain pages)
+    // Wait for dynamic content to load
     const waitTime = source.waitTime || 5000;
     await new Promise(r => setTimeout(r, waitTime));
+    
+    // For mainnet page, try to wait for actual block data to load
+    if (source.waitForSelector) {
+      try {
+        await page.waitForFunction(
+          () => !document.body.innerText.includes('Retrieving Latest Blocks'),
+          { timeout: 20000 }
+        );
+        await new Promise(r => setTimeout(r, 2000));
+      } catch (e) {
+        console.log('Data still loading, capturing anyway...');
+      }
+    }
     
     let screenshotBuffer;
     if (source.clipHeight) {
