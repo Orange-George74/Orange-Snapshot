@@ -100,6 +100,10 @@ async function loadSnapshot() {
     
     const data = await response.json();
 
+    // Store timestamp for "last updated" display
+    lastUpdateTimestamp = data.timestamp;
+    updateCountdown(); // Update the display immediately
+
     // Display timestamp
     const timestampEl = document.getElementById("snapshot-timestamp");
     const formattedTime = formatTimestamp(data.timestamp);
@@ -150,47 +154,47 @@ function loadPulseSummary() {
   ul.innerHTML = selected.map(phrase => `<li>${phrase}</li>`).join('');
 }
 
-// Calculate time until next update (00:00 or 12:00 UTC)
-function getTimeUntilNextUpdate() {
-  const now = new Date();
-  const currentHour = now.getUTCHours();
+// Store the last update timestamp (will be set when snapshot loads)
+let lastUpdateTimestamp = null;
+
+// Calculate time since last update
+function getTimeSinceLastUpdate() {
+  if (!lastUpdateTimestamp) return 0;
+  return Date.now() - new Date(lastUpdateTimestamp).getTime();
+}
+
+// Format milliseconds to human-readable time ago
+function formatTimeAgo(ms) {
+  if (ms <= 0) return "just now";
   
-  const next = new Date(now);
-  if (currentHour < 12) {
-    next.setUTCHours(12, 0, 0, 0);
+  const totalMinutes = Math.floor(ms / 60000);
+  const hours = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
+  
+  if (hours === 0) {
+    return `${minutes}m ago`;
+  } else if (hours < 24) {
+    return `${hours}h ${minutes}m ago`;
   } else {
-    next.setUTCDate(next.getUTCDate() + 1);
-    next.setUTCHours(0, 0, 0, 0);
+    const days = Math.floor(hours / 24);
+    const remainingHours = hours % 24;
+    return `${days}d ${remainingHours}h ago`;
   }
-  
-  return next.getTime() - now.getTime();
 }
 
-// Format milliseconds to HH:MM:SS
-function formatCountdown(ms) {
-  if (ms <= 0) return "00:00:00";
-  
-  const totalSeconds = Math.floor(ms / 1000);
-  const hours = Math.floor(totalSeconds / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
-  
-  return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-}
-
-// Update countdown timer
+// Update countdown timer (now shows time since last update)
 function updateCountdown() {
-  const ms = getTimeUntilNextUpdate();
+  const ms = getTimeSinceLastUpdate();
   const countdownEl = document.getElementById('countdown-time');
   if (countdownEl) {
-    countdownEl.textContent = formatCountdown(ms);
+    countdownEl.textContent = formatTimeAgo(ms);
   }
 }
 
 // Initialize countdown timer
 function startCountdown() {
   updateCountdown();
-  setInterval(updateCountdown, 1000);
+  setInterval(updateCountdown, 60000); // Update every minute (not every second)
 }
 
 // Initialize on page load
