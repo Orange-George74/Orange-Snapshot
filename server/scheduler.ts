@@ -1,7 +1,16 @@
 import { spawn } from 'child_process';
 import path from 'path';
 
+const isProduction = process.env.NODE_ENV === 'production';
+
 function runUpdate() {
+  // In production, Chromium/Puppeteer is not available
+  // Screenshots are captured in development and read from Object Storage
+  if (isProduction) {
+    console.log(`[${new Date().toISOString()}] Production mode: Skipping screenshot capture (reads from Object Storage)`);
+    return;
+  }
+  
   console.log(`[${new Date().toISOString()}] Running snapshot update...`);
   
   const updateProcess = spawn('node', [path.resolve(process.cwd(), 'update-snapshot.js')], { 
