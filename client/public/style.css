@@ -41,8 +41,8 @@ header {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 24px;
-  flex-wrap: wrap;
+  position: relative;
+  min-height: 60px;
 }
 
 .countdown-container {
@@ -53,6 +53,10 @@ header {
   border: 1px solid rgba(255, 140, 0, 0.2);
   border-radius: 12px;
   padding: 8px 16px;
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
 }
 
 .countdown-label {
