@@ -74,3 +74,39 @@ The `shared/` directory contains code used by both frontend and backend:
 - **Frontend**: React, Wouter (routing), Recharts, Framer Motion, date-fns
 - **Backend**: Express, Drizzle ORM, Puppeteer (for screenshots)
 - **Shared**: Zod (validation), drizzle-zod (schema generation)
+
+## Automatic Screenshot Updates
+
+The app is designed to automatically update screenshots twice daily (00:00 and 12:00 UTC).
+
+### How It Works
+1. **Development environment** captures screenshots using Puppeteer and uploads to Object Storage
+2. **Production deployment** reads screenshots from Object Storage (cannot capture its own)
+3. Screenshots are stored in Replit Object Storage for persistence across deployments
+
+### Current Limitations
+- Standard deployments and scheduled deployments do NOT have Chromium/Puppeteer available
+- Screenshots can only be captured from the development environment or a Reserved VM
+
+### Recommended Setup: Reserved VM Deployment
+For reliable twice-daily updates, use a Reserved VM deployment:
+
+1. Go to the **Deployments** tab
+2. Select **Reserved VM** option
+3. Choose minimal resources (cheapest option)
+4. Set run command to: `npm run dev`
+5. Deploy
+
+The Reserved VM runs continuously with all system packages (including Chromium), so the scheduler will capture fresh screenshots at 00:00 and 12:00 UTC automatically.
+
+### Alternative: Manual Updates
+If you don't want a Reserved VM:
+1. Open this Repl in the workspace
+2. The app automatically captures fresh screenshots when it starts
+3. Screenshots are uploaded to Object Storage
+4. Your published website will show the new images
+
+### Troubleshooting
+- If screenshots aren't updating, restart the development environment
+- The development environment must be running at 00:00 or 12:00 UTC for scheduled updates
+- Screenshots are stored in Object Storage and persist across deployments
