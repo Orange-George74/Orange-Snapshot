@@ -163,23 +163,16 @@ function getTimeSinceLastUpdate() {
   return Date.now() - new Date(lastUpdateTimestamp).getTime();
 }
 
-// Format milliseconds to human-readable time ago
+// Format milliseconds to HH:MM:SS ago format
 function formatTimeAgo(ms) {
-  if (ms <= 0) return "just now";
+  if (ms <= 0) return "00:00:00 ago";
   
-  const totalMinutes = Math.floor(ms / 60000);
-  const hours = Math.floor(totalMinutes / 60);
-  const minutes = totalMinutes % 60;
+  const totalSeconds = Math.floor(ms / 1000);
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
   
-  if (hours === 0) {
-    return `${minutes}m ago`;
-  } else if (hours < 24) {
-    return `${hours}h ${minutes}m ago`;
-  } else {
-    const days = Math.floor(hours / 24);
-    const remainingHours = hours % 24;
-    return `${days}d ${remainingHours}h ago`;
-  }
+  return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')} ago`;
 }
 
 // Update countdown timer (now shows time since last update)
@@ -194,7 +187,7 @@ function updateCountdown() {
 // Initialize countdown timer
 function startCountdown() {
   updateCountdown();
-  setInterval(updateCountdown, 60000); // Update every minute (not every second)
+  setInterval(updateCountdown, 1000); // Update every second
 }
 
 // Initialize on page load
