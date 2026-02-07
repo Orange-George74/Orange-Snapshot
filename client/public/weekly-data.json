@@ -6,20 +6,20 @@
       "metrics": [
         {
           "name": "Active Addresses",
-          "previous": "21.51k",
-          "current": "15.57k"
+          "previous": 1,
+          "current": 55
         },
         {
           "name": "Transactions (weekly)",
-          "previous": "1.12M",
-          "current": "872.42k"
+          "previous": 2,
+          "current": 55
         },
         {
           "name": "Transactions (total)",
-          "previous": "17.31M",
-          "current": "18.18M"
+          "previous": 3,
+          "current": 55
         },
-        { "name": "Gas Used", "previous": "88.51B", "current": "68.53B" }
+        { "name": "Gas Used", "previous": "4b", "current": "55b" }
       ]
     },
     {
@@ -27,26 +27,26 @@
       "metrics": [
         {
           "name": "Smart Contracts (weekly)",
-          "previous": "15.32k",
-          "current": "11.78k"
+          "previous": 2,
+          "current": 1
         },
         {
           "name": "Smart Contracts (total)",
-          "previous": "2.66M",
-          "current": "2.67M"
+          "previous": 2,
+          "current": 1
         }
       ]
     },
     {
       "title": "Orange Portal",
-      "metrics": [{ "name": "Apps", "previous": "–", "current": 24 }]
+      "metrics": [{ "name": "Apps", "previous": 88, "current": 2 }]
     },
     {
       "title": "VibeCodingList Growth",
       "metrics": [
-        { "name": "Projects", "previous": 818, "current": 835 },
-        { "name": "Builders", "previous": 308, "current": 330 },
-        { "name": "Contributors", "previous": 247, "current": 264 }
+        { "name": "Projects", "previous": 12, "current": 4 },
+        { "name": "Builders", "previous": 11, "current": 555 },
+        { "name": "Contributors", "previous": 44, "current": 777 }
       ]
     }
   ]
