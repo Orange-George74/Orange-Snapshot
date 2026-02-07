@@ -1,0 +1,53 @@
+{
+  "period": "Jan 27 – Feb 7, 2025",
+  "sections": [
+    {
+      "title": "Network Usage",
+      "metrics": [
+        {
+          "name": "Active Addresses",
+          "previous": "21.51k",
+          "current": "15.57k"
+        },
+        {
+          "name": "Transactions (weekly)",
+          "previous": "1.12M",
+          "current": "872.42k"
+        },
+        {
+          "name": "Transactions (total)",
+          "previous": "17.31M",
+          "current": "18.18M"
+        },
+        { "name": "Gas Used", "previous": "88.51B", "current": "68.53B" }
+      ]
+    },
+    {
+      "title": "Builder Activity",
+      "metrics": [
+        {
+          "name": "Smart Contracts (weekly)",
+          "previous": "15.32k",
+          "current": "11.78k"
+        },
+        {
+          "name": "Smart Contracts (total)",
+          "previous": "2.66M",
+          "current": "2.67M"
+        }
+      ]
+    },
+    {
+      "title": "Orange Portal",
+      "metrics": [{ "name": "Apps", "previous": "–", "current": 24 }]
+    },
+    {
+      "title": "VibeCodingList Growth",
+      "metrics": [
+        { "name": "Projects", "previous": 818, "current": 835 },
+        { "name": "Builders", "previous": 308, "current": 330 },
+        { "name": "Contributors", "previous": 247, "current": 264 }
+      ]
+    }
+  ]
+}
