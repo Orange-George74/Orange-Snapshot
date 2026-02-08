@@ -7,19 +7,19 @@
         {
           "name": "Active Addresses",
           "previous": "21.51k",
-          "current": "15.57k"
+          "current": "18.52k"
         },
         {
           "name": "Transactions (weekly)",
           "previous": "1.12M",
-          "current": "872.42k"
+          "current": "1.02M"
         },
         {
           "name": "Transactions (total)",
           "previous": "17.31M",
-          "current": "18.18M"
+          "current": "18.43M"
         },
-        { "name": "Gas Used", "previous": "88.51B", "current": "68.53B" }
+        { "name": "Gas Used", "previous": "88.51B", "current": "79.85B" }
       ]
     },
     {
@@ -28,7 +28,7 @@
         {
           "name": "Smart Contracts (weekly)",
           "previous": "15.32k",
-          "current": "11.78k"
+          "current": "13.18k"
         },
         {
           "name": "Smart Contracts (total)",
@@ -45,8 +45,8 @@
       "title": "VibeCodingList Growth",
       "metrics": [
         { "name": "Projects", "previous": 818, "current": 835 },
-        { "name": "Builders", "previous": 308, "current": 330 },
-        { "name": "Contributors", "previous": 247, "current": 264 }
+        { "name": "Builders", "previous": 308, "current": 332 },
+        { "name": "Contributors", "previous": 247, "current": 265 }
       ]
     }
   ]
