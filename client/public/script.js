@@ -280,7 +280,6 @@ function renderWeeklyMetrics(data) {
           : m.previous;
       var currDisplay =
         typeof m.current === "number" ? m.current.toLocaleString() : m.current;
-      var arrow = trendArrow(m.previous, m.current);
       html +=
         '<div class="weekly-table-row" data-testid="metric-row-' +
         m.name.toLowerCase().replace(/\s+/g, "-") +
@@ -290,7 +289,6 @@ function renderWeeklyMetrics(data) {
       html +=
         '<span class="weekly-col-value weekly-col-current">' +
         currDisplay +
-        arrow +
         "</span>";
       html += "</div>";
     });

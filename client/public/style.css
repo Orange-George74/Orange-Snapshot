@@ -412,8 +412,11 @@ strong {
 }
 
 .weekly-period {
-  font-size: 0.85rem;
-  color: #ccc;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #ff8c00;
+  text-transform: uppercase;
+  letter-spacing: 1px;
   margin: 4px 0 0 0;
 }
 
