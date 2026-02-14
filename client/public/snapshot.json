@@ -1,29 +1,30 @@
 {
-  "timestamp": "2026-02-09T04:26:40.332Z",
-  "totalTransactions": 9542416,
-  "tps24hAvg": 4.173011654763078,
-  "activeAddresses": 1202830,
+  "timestamp": "2026-02-14T06:26:19.153Z",
+  "totalTransactions": 9523604,
+  "tps24hAvg": 4.015822236696992,
+  "activeAddresses": 1201582,
   "screenshots": [
     {
       "source": "Orange Metrics",
       "url": "https://build.avax.network/stats/l1/orange#overview",
       "filename": "metrics-preview.png",
-      "capturedAt": "2026-02-09T04:27:03.627Z",
+      "capturedAt": "2026-02-14T06:26:32.920Z",
       "success": true
     },
     {
       "source": "Vibe Coding List",
       "url": "https://vibecodinglist.com",
       "filename": "vibecodinglist-preview.png",
-      "capturedAt": "2026-02-09T04:27:15.332Z",
+      "capturedAt": "2026-02-14T06:26:44.981Z",
       "success": true
     },
     {
       "source": "Orange Mainnet",
       "url": "https://subnets.avax.network/orange",
       "filename": "mainnet-preview.png",
-      "capturedAt": "2026-02-09T04:27:39.708Z",
-      "success": true
+      "capturedAt": "2026-02-14T06:27:05.936Z",
+      "success": false,
+      "error": "Protocol error (Page.captureScreenshot): Session closed. Most likely the page has been closed."
     }
   ]
 }
