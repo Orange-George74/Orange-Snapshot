@@ -1,28 +1,28 @@
 {
-  "timestamp": "2026-02-14T06:27:08.925Z",
-  "totalTransactions": 9529255,
-  "tps24hAvg": 4.007113529440481,
-  "activeAddresses": 1206271,
+  "timestamp": "2026-02-15T12:41:49.316Z",
+  "totalTransactions": 9541312,
+  "tps24hAvg": 4.1861778634133096,
+  "activeAddresses": 1201579,
   "screenshots": [
     {
       "source": "Orange Metrics",
       "url": "https://build.avax.network/stats/l1/orange#overview",
       "filename": "metrics-preview.png",
-      "capturedAt": "2026-02-14T06:27:21.435Z",
+      "capturedAt": "2026-02-15T12:42:14.865Z",
       "success": true
     },
     {
       "source": "Vibe Coding List",
       "url": "https://vibecodinglist.com",
       "filename": "vibecodinglist-preview.png",
-      "capturedAt": "2026-02-14T06:27:33.526Z",
+      "capturedAt": "2026-02-15T12:42:26.089Z",
       "success": true
     },
     {
       "source": "Orange Mainnet",
       "url": "https://subnets.avax.network/orange",
       "filename": "mainnet-preview.png",
-      "capturedAt": "2026-02-14T06:27:57.143Z",
+      "capturedAt": "2026-02-15T12:42:48.922Z",
       "success": true
     }
   ]

@@ -1,25 +1,25 @@
 {
-  "period": "Feb 1 – Feb 7, 2026",
+  "period": "Feb 9 – Feb 15, 2026",
   "sections": [
     {
       "title": "Network Usage",
       "metrics": [
         {
           "name": "Active Addresses",
-          "previous": "21.51k",
-          "current": "18.52k"
+          "previous": "18.52k",
+          "current": "16.98k"
         },
         {
           "name": "Transactions (weekly)",
-          "previous": "1.12M",
-          "current": "1.02M"
+          "previous": "1.02M",
+          "current": "920.21k"
         },
         {
           "name": "Transactions (total)",
-          "previous": "17.31M",
-          "current": "18.43M"
+          "previous": "18.43M",
+          "current": "19.31M"
         },
-        { "name": "Gas Used", "previous": "88.51B", "current": "79.85B" }
+        { "name": "Gas Used", "previous": "79.85B", "current": "71.51B" }
       ]
     },
     {
@@ -27,26 +27,26 @@
       "metrics": [
         {
           "name": "Smart Contracts (weekly)",
-          "previous": "15.32k",
-          "current": "13.18k"
+          "previous": "13.18k",
+          "current": "11.43k"
         },
         {
           "name": "Smart Contracts (total)",
-          "previous": "2.66M",
-          "current": "2.67M"
+          "previous": "2.67M",
+          "current": "2.68M"
         }
       ]
     },
     {
       "title": "Orange Portal",
-      "metrics": [{ "name": "Apps", "previous": "–", "current": 24 }]
+      "metrics": [{ "name": "Apps", "previous": 24, "current": 24 }]
     },
     {
       "title": "VibeCodingList Growth",
       "metrics": [
-        { "name": "Projects", "previous": 818, "current": 835 },
-        { "name": "Builders", "previous": 308, "current": 332 },
-        { "name": "Contributors", "previous": 247, "current": 265 }
+        { "name": "Projects", "previous": 835, "current": 855 },
+        { "name": "Builders", "previous": 332, "current": 352 },
+        { "name": "Contributors", "previous": 265, "current": 269 }
       ]
     }
   ]
