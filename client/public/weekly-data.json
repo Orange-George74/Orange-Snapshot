@@ -1,25 +1,25 @@
 {
-  "period": "Feb 16 – Feb 22, 2026",
+  "period": "Feb 23 – Mar 01, 2026",
   "sections": [
     {
       "title": "Network Usage",
       "metrics": [
         {
           "name": "Active Addresses",
-          "previous": "16.98k",
-          "current": "15.62k"
+          "previous": "15.62k",
+          "current": "14.78k"
         },
         {
           "name": "Transactions (weekly)",
-          "previous": "920.21k",
-          "current": "905.39k"
+          "previous": "905.39k",
+          "current": "966.00k"
         },
         {
           "name": "Transactions (total)",
-          "previous": "19.31M",
-          "current": "20.15M"
+          "previous": "20.15M",
+          "current": "21.12M"
         },
-        { "name": "Gas Used", "previous": "71.51B", "current": "70.11B" }
+        { "name": "Gas Used", "previous": "70.11B", "current": "74.78B" }
       ]
     },
     {
@@ -27,13 +27,13 @@
       "metrics": [
         {
           "name": "Smart Contracts (weekly)",
-          "previous": "11.43k",
-          "current": "10.70k"
+          "previous": "10.70k",
+          "current": "9.40k"
         },
         {
           "name": "Smart Contracts (total)",
-          "previous": "2.68M",
-          "current": "2.69M"
+          "previous": "2.69M",
+          "current": "2.70M"
         }
       ]
     },
@@ -44,9 +44,9 @@
     {
       "title": "VibeCodingList Growth",
       "metrics": [
-        { "name": "Projects", "previous": 855, "current": 879 },
-        { "name": "Builders", "previous": 352, "current": 381 },
-        { "name": "Contributors", "previous": 269, "current": 271 }
+        { "name": "Feedback Shared (all-time)", "previous": null, "current": "25.7k" },
+        { "name": "Active Builders (last 90 days)", "previous": null, "current": 274 },
+        { "name": "Active Contributors (last 90 days)", "previous": null, "current": 80 }
       ]
     }
   ]

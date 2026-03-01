@@ -275,11 +275,17 @@ function renderWeeklyMetrics(data) {
     html += "</div>";
     section.metrics.forEach(function (m) {
       var prevDisplay =
-        typeof m.previous === "number"
-          ? m.previous.toLocaleString()
-          : m.previous;
+        m.previous === null || m.previous === undefined
+          ? "—"
+          : typeof m.previous === "number"
+            ? m.previous.toLocaleString()
+            : m.previous;
       var currDisplay =
-        typeof m.current === "number" ? m.current.toLocaleString() : m.current;
+        m.current === null || m.current === undefined
+          ? "—"
+          : typeof m.current === "number"
+            ? m.current.toLocaleString()
+            : m.current;
       html +=
         '<div class="weekly-table-row" data-testid="metric-row-' +
         m.name.toLowerCase().replace(/\s+/g, "-") +
