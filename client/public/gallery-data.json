@@ -23,5 +23,80 @@
     "id": "wallet-setup-guide",
     "title": "Wallet Setup Guide for Vibe Gamers",
     "image": "gallery/wallet-setup-guide.jpg"
+  },
+  {
+    "id": "common-error-fixes",
+    "title": "Common Error Fixes",
+    "image": "gallery/common-error-fixes.jpg"
+  },
+  {
+    "id": "crypto-gaming-news-digest",
+    "title": "Crypto Gaming News Digest",
+    "image": "gallery/crypto-gaming-news-digest.jpg"
+  },
+  {
+    "id": "data-tools",
+    "title": "Data Tools",
+    "image": "gallery/data-tools.jpg"
+  },
+  {
+    "id": "nft-utilities",
+    "title": "NFT Utilities",
+    "image": "gallery/nft-utilities.jpg"
+  },
+  {
+    "id": "onboard-basics-orange-web3",
+    "title": "Onboard Basics for Orange Web3",
+    "image": "gallery/onboard-basics-orange-web3.jpg"
+  },
+  {
+    "id": "orange-token-launcher",
+    "title": "Orange Token Launcher",
+    "image": "gallery/orange-token-launcher.jpg"
+  },
+  {
+    "id": "starter-toolkit",
+    "title": "Starter Toolkit for New OrangeWeb3 Users",
+    "image": "gallery/starter-toolkit.jpg"
+  },
+  {
+    "id": "portfolio-tracker-roundup",
+    "title": "Portfolio Tracker Roundup",
+    "image": "gallery/portfolio-tracker-roundup.jpg"
+  },
+  {
+    "id": "risk-tips",
+    "title": "Risk Tips for Managing Crypto Investment Risks",
+    "image": "gallery/risk-tips.jpg"
+  },
+  {
+    "id": "rug-pull-warnings",
+    "title": "Rug Pull Warnings",
+    "image": "gallery/rug-pull-warnings.png"
+  },
+  {
+    "id": "scam-detection",
+    "title": "Scam Detection in Crypto",
+    "image": "gallery/scam-detection.jpg"
+  },
+  {
+    "id": "syntax-shortcuts",
+    "title": "Why Syntax Shortcuts Matter",
+    "image": "gallery/syntax-shortcuts.jpg"
+  },
+  {
+    "id": "bridge-guide",
+    "title": "Bridge Guide",
+    "image": "gallery/bridge-guide.jpg"
+  },
+  {
+    "id": "web3-phishing",
+    "title": "Protection Tips Against Web3 Phishing",
+    "image": "gallery/web3-phishing.jpg"
+  },
+  {
+    "id": "yield-farming",
+    "title": "Yield Farming",
+    "image": "gallery/yield-farming.jpg"
   }
 ]
