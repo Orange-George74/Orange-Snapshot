@@ -3,5 +3,25 @@
     "id": "quick-fixes-vibecoding-bugs",
     "title": "Quick fixes for common vibecoding bugs",
     "image": "gallery/quick-fixes-vibecoding-bugs.jpg"
+  },
+  {
+    "id": "analytics-tools-intro",
+    "title": "Analytics Tools Intro",
+    "image": "gallery/analytics-tools-intro.jpg"
+  },
+  {
+    "id": "smart-contract-safety-tips",
+    "title": "Smart Contract Safety Tips",
+    "image": "gallery/smart-contract-safety-tips.png"
+  },
+  {
+    "id": "vibe-debug-methods",
+    "title": "Vibe Debug Methods",
+    "image": "gallery/vibe-debug-methods.png"
+  },
+  {
+    "id": "wallet-setup-guide",
+    "title": "Wallet Setup Guide for Vibe Gamers",
+    "image": "gallery/wallet-setup-guide.jpg"
   }
 ]
