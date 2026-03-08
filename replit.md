@@ -6,6 +6,8 @@ Orange Pulse is a real-time network analytics dashboard for Orange Web3, an Aval
 
 The system includes automated daily snapshot updates that fetch network statistics from the Avalanche API and capture screenshots from related web properties.
 
+The app also features a Web3 Library — a gallery of educational images accessible via an orange button in the header. Images are stored in `client/public/gallery/` and managed through `client/public/gallery-data.json`. Clicking a thumbnail opens a full-size lightbox view.
+
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.

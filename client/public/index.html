@@ -22,6 +22,13 @@
           >
             <span class="pill-label">Weekly Pulse</span>
           </a>
+          <a
+            href="#web3-library"
+            class="header-pill"
+            data-testid="link-web3-library"
+          >
+            <span class="pill-label">Web3 Library</span>
+          </a>
           <div class="countdown-container" data-testid="countdown-timer">
             <span class="countdown-label">Last updated</span>
             <span class="countdown-time" id="countdown-time">--:--:--</span>
@@ -261,6 +268,81 @@
         <p class="weekly-footer" data-testid="text-weekly-footer">
           Orange Web3 — Weekly Performance Report
         </p>
+      </div>
+    </div>
+
+    <!-- Web3 Library Overlay -->
+    <div
+      class="gallery-overlay"
+      id="gallery-overlay"
+      data-testid="gallery-overlay"
+    >
+      <div
+        class="gallery-backdrop"
+        id="gallery-backdrop"
+        data-testid="gallery-backdrop"
+      ></div>
+      <div class="gallery-panel" data-testid="gallery-panel">
+        <div class="gallery-panel-header">
+          <div>
+            <h2 class="gallery-title">Web3 Library</h2>
+            <p class="gallery-credit">provided by @GambinoGuts</p>
+          </div>
+          <button
+            class="gallery-close"
+            id="gallery-close"
+            data-testid="button-gallery-close"
+            aria-label="Close"
+          >
+            &times;
+          </button>
+        </div>
+
+        <div
+          class="gallery-grid"
+          id="gallery-grid"
+          data-testid="gallery-grid"
+        >
+          <p class="gallery-empty">Loading library...</p>
+        </div>
+
+        <p class="gallery-footer" data-testid="text-gallery-footer">
+          Orange Web3 — Educational Resources
+        </p>
+      </div>
+    </div>
+
+    <!-- Gallery Lightbox -->
+    <div
+      class="gallery-lightbox"
+      id="gallery-lightbox"
+      data-testid="gallery-lightbox"
+    >
+      <div
+        class="gallery-lightbox-backdrop"
+        id="gallery-lightbox-backdrop"
+      ></div>
+      <div class="gallery-lightbox-content">
+        <button
+          class="gallery-lightbox-close"
+          id="gallery-lightbox-close"
+          data-testid="button-lightbox-close"
+          aria-label="Close"
+        >
+          &times;
+        </button>
+        <img
+          id="gallery-lightbox-img"
+          class="gallery-lightbox-img"
+          src=""
+          alt=""
+          data-testid="img-lightbox"
+        />
+        <p
+          class="gallery-lightbox-title"
+          id="gallery-lightbox-title"
+          data-testid="text-lightbox-title"
+        ></p>
       </div>
     </div>
 

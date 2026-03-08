@@ -219,7 +219,9 @@ if (weeklyCloseBtn) weeklyCloseBtn.addEventListener("click", closeWeeklyPulse);
 if (weeklyBackdrop) weeklyBackdrop.addEventListener("click", closeWeeklyPulse);
 
 document.addEventListener("keydown", function (e) {
-  if (e.key === "Escape") closeWeeklyPulse();
+  if (e.key === "Escape") {
+    if (weeklyOverlay.classList.contains("active")) closeWeeklyPulse();
+  }
 });
 
 // Parse abbreviated values like "21.51k", "1.12M", "88.51B" into raw numbers
@@ -319,8 +321,112 @@ async function loadWeeklyData() {
   }
 }
 
+// ===== Web3 Library Gallery =====
+const galleryOverlay = document.getElementById("gallery-overlay");
+const galleryBackdrop = document.getElementById("gallery-backdrop");
+const galleryCloseBtn = document.getElementById("gallery-close");
+const galleryLink = document.querySelector('[data-testid="link-web3-library"]');
+const galleryLightbox = document.getElementById("gallery-lightbox");
+const galleryLightboxBackdrop = document.getElementById("gallery-lightbox-backdrop");
+const galleryLightboxCloseBtn = document.getElementById("gallery-lightbox-close");
+const galleryLightboxImg = document.getElementById("gallery-lightbox-img");
+const galleryLightboxTitle = document.getElementById("gallery-lightbox-title");
+
+function openGallery(e) {
+  if (e) e.preventDefault();
+  galleryOverlay.classList.add("active");
+  document.body.style.overflow = "hidden";
+}
+
+function closeGallery() {
+  galleryOverlay.classList.remove("active");
+  if (!galleryLightbox.classList.contains("active")) {
+    document.body.style.overflow = "";
+  }
+}
+
+function openLightbox(imageSrc, title) {
+  galleryLightboxImg.src = imageSrc;
+  galleryLightboxImg.alt = title;
+  galleryLightboxTitle.textContent = title;
+  galleryLightbox.classList.add("active");
+}
+
+function closeLightbox() {
+  galleryLightbox.classList.remove("active");
+  galleryLightboxImg.src = "";
+}
+
+if (galleryLink) galleryLink.addEventListener("click", openGallery);
+if (galleryCloseBtn) galleryCloseBtn.addEventListener("click", closeGallery);
+if (galleryBackdrop) galleryBackdrop.addEventListener("click", closeGallery);
+if (galleryLightboxCloseBtn) galleryLightboxCloseBtn.addEventListener("click", closeLightbox);
+if (galleryLightboxBackdrop) galleryLightboxBackdrop.addEventListener("click", closeLightbox);
+
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") {
+    if (galleryLightbox.classList.contains("active")) {
+      closeLightbox();
+    } else if (galleryOverlay.classList.contains("active")) {
+      closeGallery();
+    }
+  }
+});
+
+function renderGallery(items) {
+  const grid = document.getElementById("gallery-grid");
+  if (!grid) return;
+
+  if (!items || items.length === 0) {
+    grid.innerHTML = '<p class="gallery-empty">No images yet.</p>';
+    return;
+  }
+
+  var html = "";
+  items.forEach(function (item) {
+    html +=
+      '<div class="gallery-item" data-testid="gallery-item-' +
+      item.id +
+      '" data-image="' +
+      item.image +
+      '" data-title="' +
+      item.title.replace(/"/g, "&quot;") +
+      '">';
+    html +=
+      '<img class="gallery-item-thumb" src="' +
+      item.image +
+      '" alt="' +
+      item.title.replace(/"/g, "&quot;") +
+      '" loading="lazy" />';
+    html += '<span class="gallery-item-title">' + item.title + "</span>";
+    html += "</div>";
+  });
+
+  grid.innerHTML = html;
+
+  grid.querySelectorAll(".gallery-item").forEach(function (el) {
+    el.addEventListener("click", function () {
+      openLightbox(el.dataset.image, el.dataset.title);
+    });
+  });
+}
+
+async function loadGalleryData() {
+  try {
+    var cacheBust = "?t=" + Date.now();
+    var response = await fetch("/gallery-data.json" + cacheBust);
+    if (response.ok) {
+      var data = await response.json();
+      renderGallery(data);
+    }
+  } catch (error) {
+    console.error("Error loading gallery data:", error);
+  }
+}
+
 // Initialize on page load
 loadSnapshot();
 loadPulseSummary();
 startCountdown();
 loadWeeklyData();
+loadGalleryData();
